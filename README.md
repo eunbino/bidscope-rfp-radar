@@ -1,6 +1,5 @@
 # BidScope — Korean public-procurement RFP radar (demo)
 
-[Korean](README.ko.md)
 
 A static demo of a public-procurement radar for small IT, web, design and
 service firms that need to read KONEPS/G2B notices and attached RFPs quickly.
