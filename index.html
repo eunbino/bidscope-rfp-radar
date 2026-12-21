@@ -60,6 +60,10 @@
   .hd-nav a:hover{color:var(--ink)}
   .hd-right{margin-left:auto;display:flex;align-items:center;gap:18px}
   .hd-mail{font-size:13.5px;color:var(--muted)}
+  .lang{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.02em;color:var(--muted-2);white-space:nowrap}
+  .lang a{color:var(--muted);transition:color .12s}
+  .lang a:hover{color:var(--blue)}
+  .lang [aria-current="page"]{color:var(--ink);font-weight:600}
   .hd-cta{
     display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:8px;
     background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-0.015em;
@@ -490,6 +494,9 @@
     </nav>
     <div class="hd-right">
       <span class="hd-mail">bidscope.kr@gmail.com</span>
+      <nav class="lang" aria-label="언어 선택">
+        <span aria-current="page">KR</span><span aria-hidden="true">|</span><a href="./en/" hreflang="en" lang="en">EN</a>
+      </nav>
       <a class="hd-cta" href="#pilot">무료 파일럿</a>
     </div>
   </div>

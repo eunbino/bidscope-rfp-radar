@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidScope — Korean public RFP briefs in English | KONEPS tender intelligence</title>
+<meta name="description" content="BidScope reads KONEPS (Korea's national e-procurement system) notices and the Korean HWP·PDF proposal packages attached to them, and returns a structured English decision brief: eligibility and foreign/consortium rules, budget and timeline, technical vs. price scoring, mandatory forms and flagged risks. Free 1-RFP English assessment for international vendors and Korea-entry teams.">
+<link rel="alternate" hreflang="ko" href="https://eunbino.github.io/bidscope-rfp-radar/">
+<link rel="alternate" hreflang="en" href="https://eunbino.github.io/bidscope-rfp-radar/en/">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+
+  :root{
+    --ink:#191F28;
+    --ink-2:#333D4B;
+    --body:#4E5968;
+    --muted:#6B7684;
+    --muted-2:#8B95A1;
+    --line:#E5E8EB;
+    --line-2:#F2F4F6;
+    --line-strong:#D1D6DB;
+    --bg:#FFFFFF;
+    --bg-soft:#F7F8FA;
+    --bg-soft-2:#F2F4F6;
+    --blue:#1B64DA;
+    --blue-dark:#1550B8;
+    --blue-soft:#F5F9FF;
+    --ok:#0B7A53;
+    --warn:#9A5B07;
+    --err:#B42318;
+    --radius:10px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--font);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;letter-spacing:-0.012em;
+    font-feature-settings:"tnum" 0;
+  }
+  a{color:inherit;text-decoration:none}
+  button,input{font-family:inherit}
+  button{cursor:pointer}
+  h1,h2,h3,h4,p,ul,ol,dl,dd,dt{margin:0}
+  ul,ol{padding:0;list-style:none}
+  [hidden]{display:none !important}
+  .wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+  .num{font-variant-numeric:tabular-nums}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .hd{display:flex;align-items:center;height:64px;gap:36px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-size:18px;font-weight:700;letter-spacing:-0.03em;color:var(--ink)}
+  .brand svg{width:24px;height:24px;flex:none;color:var(--ink)}
+  .hd-nav{display:flex;align-items:center;gap:28px;margin-left:12px}
+  .hd-nav a{font-size:14.5px;font-weight:500;color:var(--body);letter-spacing:-0.015em;transition:color .12s}
+  .hd-nav a:hover{color:var(--ink)}
+  .hd-right{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .hd-mail{font-size:13.5px;color:var(--muted)}
+  .lang{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.02em;color:var(--muted-2);white-space:nowrap}
+  .lang a{color:var(--muted);transition:color .12s}
+  .lang a:hover{color:var(--blue)}
+  .lang [aria-current="page"]{color:var(--ink);font-weight:600}
+  .hd-cta{
+    display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:8px;
+    background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:-0.015em;
+    transition:background .12s;
+  }
+  .hd-cta:hover{background:#2A3340}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:48px;padding:0 20px;border-radius:8px;border:1px solid transparent;
+    font-size:15px;font-weight:600;letter-spacing:-0.015em;white-space:nowrap;
+    transition:background .12s,border-color .12s,color .12s;
+  }
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+  .btn-ghost:hover{border-color:#9AA4B2;background:#FCFCFD}
+  .btn-sm{height:36px;padding:0 12px;font-size:13px;border-radius:6px}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:76px 0 84px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);gap:60px;align-items:start}
+  .hero-eyebrow{font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:-0.01em;margin-bottom:22px}
+  .hero h1{
+    font-size:clamp(34px,4vw,46px);line-height:1.24;font-weight:700;letter-spacing:-0.045em;color:var(--ink);
+    margin-bottom:22px;word-break:keep-all;
+  }
+  .hero h1 em{font-style:normal;color:var(--blue)}
+  .hero-lead{font-size:16.5px;line-height:1.72;color:var(--body);max-width:440px;margin-bottom:30px;word-break:keep-all}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+  .hero-meta{
+    padding-top:18px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);line-height:1.7;max-width:460px;
+    display:flex;flex-wrap:wrap;gap:4px 18px;
+  }
+  .hero-meta span{white-space:nowrap}
+
+  /* workspace mock */
+  .ws{
+    border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;
+    box-shadow:0 1px 2px rgba(17,24,39,.03),0 20px 40px -32px rgba(17,24,39,.28);
+  }
+  .ws-bar{
+    display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;
+    background:var(--bg-soft);border-bottom:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);
+  }
+  .ws-file{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--ink-2);font-weight:500}
+  .ws-file b{
+    flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;color:#B42318;
+    border:1px solid #EBC6C2;background:#FCF4F3;border-radius:3px;padding:1px 4px;line-height:1.4;
+  }
+  .ws-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ws-bar-r{margin-left:auto;flex:none;font-variant-numeric:tabular-nums}
+  .ws-body{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr)}
+  .ws-doc{
+    background:#FBFCFD;border-right:1px solid var(--line);
+    padding:20px 20px 22px;font-size:12.5px;line-height:1.7;color:var(--body);min-width:0;
+  }
+  .doc-kicker{font-size:11px;font-weight:600;color:var(--muted-2);letter-spacing:.01em;margin-bottom:6px}
+  .doc-title{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+  .doc-row{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:2px 0}
+  .doc-row span:first-child{color:var(--muted-2)}
+  .doc-row span:last-child{color:var(--ink-2)}
+  .doc-hr{height:1px;background:var(--line-2);margin:10px 0}
+  .doc-p{margin:0 0 8px;color:var(--body);word-break:keep-all}
+  .doc-p b{color:var(--ink);font-weight:600}
+  .doc-more{font-size:11.5px;color:var(--muted-2);margin-top:10px}
+  .ws-out{padding:20px 22px 18px;min-width:0;display:flex;flex-direction:column}
+  .out-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .out-brand{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+  .out-brand svg{width:14px;height:14px;color:var(--blue)}
+  .out-meta{font-size:11.5px;color:var(--muted-2)}
+  .sum li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;padding:5px 0;font-size:13px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+  .sum li span:first-child{font-size:11.5px;font-weight:600;color:var(--muted-2);padding-top:2px;font-variant-numeric:tabular-nums}
+  .sum li b{color:var(--ink);font-weight:600}
+  .mini-check{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+  .mc-row{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .out-foot{
+    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:var(--muted);
+  }
+  .out-foot b{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+  .out-foot .of-note{color:var(--muted-2);font-size:11.5px}
+
+  /* status labels */
+  .st{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:-0.01em;
+    padding:2px 5px;border-radius:4px;border:1px solid;line-height:1.45;white-space:nowrap;text-align:center;
+  }
+  .st-ok{color:var(--ok);background:#EEF8F3;border-color:#C9E6D8}
+  .st-warn{color:var(--warn);background:#FBF4E8;border-color:#EEDDBE}
+  .st-no{color:var(--err);background:#FDF1F0;border-color:#F2CFCB}
+  .st-info{color:var(--body);background:#F2F4F6;border-color:#E1E5E9}
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:88px 0;border-top:1px solid var(--line)}
+  .section.soft{background:var(--bg-soft)}
+  .sec-head{margin-bottom:36px}
+  .eyebrow{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-0.01em;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(24px,2.6vw,31px);line-height:1.36;font-weight:700;letter-spacing:-0.04em;color:var(--ink);word-break:keep-all}
+  .sec-head p{font-size:15.5px;line-height:1.72;color:var(--body);max-width:660px;margin-top:12px;word-break:keep-all}
+  .sec-row{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+  .sec-side{font-size:12.5px;color:var(--muted);line-height:1.7;text-align:right;flex:none;padding-bottom:4px}
+  .sec-side b{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+  /* ---------- RADAR ---------- */
+  .profile-note{
+    display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;
+    padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin-bottom:22px;font-size:12.5px;color:var(--muted);
+  }
+  .profile-note b{font-weight:600;color:var(--ink-2)}
+  .tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
+  .tab{
+    appearance:none;background:none;border:0;padding:0 0 12px;margin:0;
+    font-size:14.5px;font-weight:600;letter-spacing:-0.015em;color:var(--muted);
+    position:relative;white-space:nowrap;
+  }
+  .tab:hover{color:var(--ink-2)}
+  .tab[aria-pressed="true"]{color:var(--ink)}
+  .tab[aria-pressed="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink)}
+  .tab i{font-style:normal;font-weight:500;color:var(--muted-2);margin-left:5px;font-variant-numeric:tabular-nums}
+  .radar-grid{display:grid;grid-template-columns:322px minmax(0,1fr);gap:24px;align-items:start}
+  .notice-list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+  .n-item{
+    display:block;width:100%;text-align:left;background:#fff;border:0;
+    border-bottom:1px solid var(--line);padding:17px 18px 16px;position:relative;
+    transition:background .12s;
+  }
+  .n-item:last-child{border-bottom:0}
+  .n-item:hover{background:#FAFBFC}
+  .n-item[aria-pressed="true"]{background:#F7F9FC}
+  .n-item[aria-pressed="true"]::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--blue)}
+  .n-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px;font-size:12px;color:var(--muted)}
+  .n-cat{font-weight:600;color:var(--ink-2)}
+  .n-dday{font-variant-numeric:tabular-nums;color:var(--muted)}
+  .n-title{font-size:14.5px;font-weight:600;line-height:1.48;letter-spacing:-0.022em;color:var(--ink);margin-bottom:9px;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .n-meta{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted)}
+  .n-meta .n-amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .n-meta .n-due{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+  .list-note{padding:14px 4px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+  /* notice detail */
+  .nd{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+  .nd-head{padding:26px 30px 22px;border-bottom:1px solid var(--line)}
+  .nd-tagline{font-size:12.5px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+  .nd-tagline b{font-weight:600;color:var(--ink-2)}
+  .nd-no{font-variant-numeric:tabular-nums}
+  .nd-title{font-size:clamp(19px,2.1vw,23px);font-weight:700;line-height:1.42;letter-spacing:-0.035em;color:var(--ink);word-break:keep-all}
+  .meta-grid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    border-top:1px solid var(--line);margin-top:20px;
+  }
+  .meta-cell{padding:13px 16px 2px 0;min-width:0}
+  .meta-cell + .meta-cell{padding-left:16px;border-left:1px solid var(--line-2)}
+  .meta-cell:nth-child(n+4){border-top:1px solid var(--line-2);margin-top:12px;padding-top:13px}
+  .meta-cell dt{font-size:12px;color:var(--muted);margin-bottom:3px}
+  .meta-cell dd{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;font-variant-numeric:tabular-nums;letter-spacing:-0.015em}
+  .meta-cell dd small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px;letter-spacing:-0.01em}
+  .nd-body{padding:26px 30px 8px}
+  .block{padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line-2)}
+  .block:last-child{border-bottom:0;margin-bottom:0;padding-bottom:22px}
+  .block-title{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;margin-bottom:12px}
+  .block-title span{font-size:11.5px;font-weight:600;color:var(--muted-2);font-variant-numeric:tabular-nums}
+  .sum-big li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:5px 0;font-size:14.5px;line-height:1.72;color:var(--ink-2);word-break:keep-all}
+  .sum-big li span:first-child{font-size:12px;font-weight:600;color:var(--muted-2);padding-top:4px;font-variant-numeric:tabular-nums}
+  .sum-big li b{color:var(--ink);font-weight:600}
+
+  .chk{width:100%;border-collapse:collapse;table-layout:fixed}
+  .chk th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+  .chk th:first-child{width:78px}
+  .chk th:nth-child(2){width:40%}
+  .chk td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-2);vertical-align:top;font-size:13.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .chk tr:last-child td{border-bottom:0}
+  .chk td:first-child{padding-top:12px}
+  .chk td:nth-child(2){font-weight:600;color:var(--ink)}
+  .chk td:last-child{color:var(--body);padding-right:0}
+
+  .strat li{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.68;color:var(--ink-2);word-break:keep-all}
+  .strat li:first-child{padding-top:2px}
+  .strat li:last-child{border-bottom:0;padding-bottom:0}
+  .strat .k{font-weight:600;color:var(--ink)}
+  .strat li b{color:var(--ink);font-weight:600}
+
+  .tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:14px;gap:16px}
+  .tl-item{min-width:0}
+  .tl-item .d{font-size:12px;color:var(--muted);margin-bottom:3px;font-variant-numeric:tabular-nums}
+  .tl-item .w{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.45}
+  .tl-item .t{font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+
+  .nd-foot{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;
+    padding:14px 30px;background:var(--bg-soft);border-top:1px solid var(--line);
+    font-size:13px;color:var(--muted);
+  }
+  .nd-foot a{color:var(--ink-2);font-weight:600;letter-spacing:-0.01em}
+  .nd-foot a:hover{color:var(--blue)}
+  .nd-foot .copy-btn{appearance:none;background:none;border:0;padding:0;font-size:13px;color:var(--ink-2);font-weight:600;letter-spacing:-0.01em}
+  .nd-foot .copy-btn:hover{color:var(--blue)}
+  .nd-foot .src{margin-left:auto;font-size:12px;color:var(--muted-2);flex:1 1 260px;text-align:right;line-height:1.5}
+
+  /* feed + filter */
+  .sub-block{margin-top:56px}
+  .sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:14px}
+  .sub-head h3{font-size:18px;font-weight:700;letter-spacing:-0.03em;color:var(--ink)}
+  .sub-head span{font-size:12.5px;color:var(--muted)}
+  .feed{border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .feed-row{display:grid;grid-template-columns:56px minmax(0,1fr) 128px;gap:18px;padding:14px 2px;border-bottom:1px solid var(--line);align-items:baseline}
+  .feed-row:last-child{border-bottom:0}
+  .feed-d{font-size:12.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+  .feed-t{font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-0.02em;line-height:1.48;word-break:keep-all}
+  .feed-m{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.6;font-variant-numeric:tabular-nums}
+  .feed-m span + span::before{content:"·";margin:0 6px;color:var(--line-strong)}
+  .feed-due{font-size:13px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+  .filter-box{
+    margin-top:32px;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px 20px;display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:24px;
+  }
+  .filter-box h4{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em}
+  .filter-box h4 small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+  .f-col dt{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .f-col dd{font-size:13.5px;color:var(--ink-2);line-height:1.65;word-break:keep-all}
+  .filter-note{grid-column:2 / -1;padding-top:14px;border-top:1px solid var(--line-2);font-size:13px;color:var(--muted);line-height:1.65;word-break:keep-all}
+
+  /* ---------- HOW ---------- */
+  .how-rows{border-top:1px solid var(--ink)}
+  .how-row{display:grid;grid-template-columns:52px 250px minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .how-num{font-size:12.5px;font-weight:600;color:var(--muted-2);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+  .how-row h3{font-size:16.5px;font-weight:700;letter-spacing:-0.03em;color:var(--ink);line-height:1.45;word-break:keep-all}
+  .how-row p{font-size:14.5px;line-height:1.72;color:var(--body);word-break:keep-all;max-width:640px}
+
+  /* ---------- COMPARE ---------- */
+  .cmp{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cmp th{
+    text-align:left;vertical-align:bottom;padding:0 18px 12px 0;font-size:13.5px;font-weight:700;color:var(--ink);
+    letter-spacing:-0.02em;border-bottom:1px solid var(--ink);line-height:1.45;
+  }
+  .cmp th:first-child{width:15%;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .cmp th small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:-0.01em}
+  .cmp th.us{color:var(--blue)}
+  .cmp td{padding:17px 18px 17px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px;line-height:1.66;color:var(--body);word-break:keep-all}
+  .cmp td:first-child{font-size:12.5px;font-weight:600;color:var(--muted)}
+  .cmp td strong{display:block;font-weight:600;color:var(--ink);margin-bottom:2px;letter-spacing:-0.015em}
+  .cmp td.us strong{color:var(--ink)}
+  .cmp tr:last-child td{border-bottom:0}
+  .cmp-note{margin-top:16px;font-size:12.5px;color:var(--muted-2)}
+
+  /* ---------- PRICING ---------- */
+  .plans{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;
+  }
+  .plan{padding:26px 22px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+  .plan:last-child{border-right:0}
+  .plan.featured{background:var(--blue-soft);box-shadow:inset 0 2px 0 var(--blue)}
+  .plan-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .plan h3{font-size:16px;font-weight:700;letter-spacing:-0.025em;color:var(--ink)}
+  .plan-h span{font-size:11.5px;font-weight:700;color:var(--blue)}
+  .p-for{font-size:12.5px;color:var(--muted);margin:5px 0 18px;line-height:1.55;min-height:39px;word-break:keep-all}
+  .p-price{display:flex;align-items:baseline;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .p-price b{font-size:29px;font-weight:700;letter-spacing:-0.04em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+  .p-price span{font-size:13px;color:var(--muted)}
+  .p-vat{font-size:12px;color:var(--muted-2);margin-top:7px}
+  .p-list{padding-top:14px;margin-bottom:22px}
+  .p-list li{position:relative;padding:5px 0 5px 13px;font-size:13.5px;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+  .p-list li::before{content:"";position:absolute;left:1px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--muted-2)}
+  .p-list li b{font-weight:600;color:var(--ink)}
+  .p-list li.off{color:#AEB6C0}
+  .p-list li.off::before{background:#D1D6DB}
+  .p-btn{margin-top:auto;width:100%}
+  .p-notes{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:18px;font-size:13px;color:var(--muted)}
+  .p-notes span::before{content:"";display:inline-block;width:10px;height:5px;border-left:1.5px solid var(--muted-2);border-bottom:1.5px solid var(--muted-2);transform:rotate(-45deg);margin-right:7px;vertical-align:2px}
+
+  .market{margin-top:52px}
+  .market h4{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;margin-bottom:4px}
+  .market .m-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .mt{width:100%;border-collapse:collapse;table-layout:fixed}
+  .mt th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--line-strong)}
+  .mt td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-2);font-size:13.5px;line-height:1.55;color:var(--ink-2);vertical-align:top;font-variant-numeric:tabular-nums;word-break:keep-all}
+  .mt td:first-child{width:150px;font-weight:600;color:var(--muted)}
+  .mt td:last-child{width:42%;color:var(--body)}
+  .mt tr.hl td{color:var(--ink);font-weight:600}
+  .mt tr.hl td:first-child{color:var(--blue)}
+  .mt tr.hl td:last-child{font-weight:400;color:var(--ink-2)}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:64px;align-items:start}
+  .faq-left h2{font-size:clamp(24px,2.6vw,31px);font-weight:700;letter-spacing:-0.04em;line-height:1.36;color:var(--ink)}
+  .faq-left p{font-size:14.5px;color:var(--body);line-height:1.7;margin-top:12px}
+  .faq-left a{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:600;color:var(--blue)}
+  .faq-list{border-top:1px solid var(--ink)}
+  .faq-list details{border-bottom:1px solid var(--line)}
+  .faq-list summary{
+    list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    padding:18px 0;font-size:15.5px;font-weight:600;letter-spacing:-0.022em;color:var(--ink);line-height:1.5;word-break:keep-all;
+  }
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";flex:none;font-size:18px;font-weight:400;color:var(--muted);line-height:1}
+  .faq-list details[open] summary::after{content:"\2212"}
+  .faq-a{padding:0 40px 20px 0;font-size:14.5px;line-height:1.78;color:var(--body);max-width:680px;word-break:keep-all}
+
+  /* ---------- PILOT ---------- */
+  .pilot-box{
+    border:1px solid var(--line);border-radius:12px;background:var(--bg-soft);
+    padding:44px 48px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:56px;align-items:center;
+  }
+  .pilot-box .eyebrow{margin-bottom:10px}
+  .pilot-box h2{font-size:clamp(23px,2.4vw,29px);font-weight:700;letter-spacing:-0.04em;line-height:1.4;color:var(--ink);word-break:keep-all;margin-bottom:12px}
+  .pilot-box p{font-size:14.5px;color:var(--body);line-height:1.72;word-break:keep-all}
+  .pilot-form label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:7px}
+  .form-row{display:flex;gap:8px}
+  .form-row input{
+    flex:1;min-width:0;height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;
+    font-size:15px;color:var(--ink);background:#fff;outline:none;
+  }
+  .form-row input::placeholder{color:var(--muted-2)}
+  .form-row input:focus{border-color:var(--ink)}
+  .form-note{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.65}
+  .form-msg{font-size:13px;margin-top:8px;min-height:20px;color:var(--muted)}
+  .form-msg[data-state="ok"]{color:var(--ok)}
+
+  /* ---------- FOOTER ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:44px 0 52px;background:#fff}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+  .foot-brand .brand{margin-bottom:12px}
+  .foot-brand p{font-size:13px;color:var(--muted);line-height:1.7;max-width:360px;word-break:keep-all}
+  .foot-col h4{font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:12px}
+  .foot-col li{padding:4px 0;font-size:13.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .foot-col a:hover{color:var(--blue)}
+  .foot-legal{margin-top:36px;padding-top:20px;border-top:1px solid var(--line-2);font-size:12.5px;color:var(--muted-2);line-height:1.75;word-break:keep-all}
+  .foot-legal p + p{margin-top:4px}
+  .foot-legal b{font-weight:600;color:var(--muted)}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .hero-lead{max-width:600px}
+    .radar-grid{grid-template-columns:1fr}
+    .notice-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .n-item{border-bottom:0;border-right:1px solid var(--line)}
+    .n-item:last-child{border-right:0}
+    .n-item[aria-pressed="true"]::before{width:100%;height:2px;bottom:auto}
+    .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .plan:nth-child(2){border-right:0}
+    .plan:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .faq-grid{grid-template-columns:1fr;gap:32px}
+    .pilot-box{grid-template-columns:1fr;gap:28px;padding:36px}
+  }
+  @media (max-width:820px){
+    .hd-nav,.hd-mail{display:none}
+    .how-row{grid-template-columns:40px minmax(0,1fr);gap:6px 14px}
+    .how-row p{grid-column:2}
+    .filter-box{grid-template-columns:1fr 1fr;gap:18px 24px}
+    .filter-box h4{grid-column:1 / -1}
+    .filter-note{grid-column:1 / -1}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .foot-brand{grid-column:1 / -1}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 36px)}
+    .hero{padding:44px 0 56px}
+    .section{padding:60px 0}
+    .hd{height:58px;gap:12px}
+    .hd-cta{height:34px;padding:0 12px;font-size:13px}
+    .hero h1{font-size:31px}
+    .hero-lead{font-size:15.5px}
+    .hero-actions .btn{flex:1 1 auto}
+    .ws-body{grid-template-columns:1fr}
+    .ws-doc{border-right:0;border-bottom:1px solid var(--line)}
+    .notice-list{grid-template-columns:1fr}
+    .n-item{border-right:0;border-bottom:1px solid var(--line)}
+    .n-item:last-child{border-bottom:0}
+    .n-item[aria-pressed="true"]::before{width:2px;height:auto;bottom:0}
+    .nd-head{padding:20px 18px 16px}
+    .nd-body{padding:20px 18px 4px}
+    .nd-foot{padding:14px 18px}
+    .nd-foot .src{text-align:left;flex-basis:100%;margin-left:0}
+    .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .meta-cell:nth-child(3){padding-left:0;border-left:0}
+    .meta-cell:nth-child(n+3){border-top:1px solid var(--line-2);padding-top:12px;margin-top:10px}
+    .chk th:nth-child(2){width:44%}
+    .chk td{padding:10px 8px 10px 0;font-size:13px}
+    .strat li{grid-template-columns:1fr;gap:3px}
+    .tl{grid-template-columns:1fr;gap:12px}
+    .feed-row{grid-template-columns:46px minmax(0,1fr);gap:4px 12px}
+    .feed-due{grid-column:2;text-align:left;font-size:12.5px;color:var(--muted)}
+    .filter-box{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .plan{border-right:0;border-bottom:1px solid var(--line)}
+    .plan:last-child{border-bottom:0}
+    .p-for{min-height:0}
+    .cmp th:first-child{width:20%}
+    .cmp th,.cmp td{font-size:13px;padding-right:10px}
+    .cmp td{font-size:13px}
+    .sec-row{flex-direction:column;align-items:flex-start;gap:10px}
+    .sec-side{text-align:left}
+    .sub-head{flex-direction:column;gap:4px}
+    .pilot-box{padding:26px 20px}
+    .form-row{flex-direction:column}
+    .form-row .btn{width:100%}
+    .mt td:first-child{width:100px}
+    .mt td:last-child{width:auto}
+    .foot-grid{grid-template-columns:1fr}
+  }
+
+  /* ---------- ENGLISH EDITION ADDITIONS ---------- */
+  body{letter-spacing:-0.006em}
+  .hd-right{gap:16px}
+  .lang{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;letter-spacing:.02em;color:var(--muted-2);white-space:nowrap}
+  .lang a{color:var(--muted);transition:color .12s}
+  .lang a:hover{color:var(--blue)}
+  .lang [aria-current="page"]{color:var(--ink);font-weight:600}
+  .hd-mail{letter-spacing:-0.005em}
+
+  .hero{padding:72px 0 80px}
+  .hero-grid{grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);gap:48px}
+  .hero h1{font-size:clamp(32px,3vw,42px);letter-spacing:-0.035em}
+  .hero-lead{max-width:540px;font-size:16.5px}
+  .hero-meta{max-width:540px}
+  .sec-head h2,.faq-left h2,.pilot-box h2{letter-spacing:-0.03em}
+  .mc-row{grid-template-columns:105px minmax(0,1fr);gap:10px}
+
+  /* generic data table */
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+  .tbl th{font-size:11.5px;font-weight:600;color:var(--muted);text-align:left;padding:0 10px 7px 0;border-bottom:1px solid var(--line)}
+  .tbl td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.55;color:var(--ink-2);vertical-align:top;word-break:keep-all}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl th.r{text-align:right}
+  .tbl td b{color:var(--ink);font-weight:600}
+  .tbl td small{display:block;font-size:11.5px;color:var(--muted);margin-top:1px}
+  .tbl tr.total td{border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
+  .tbl .score{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);font-size:14px}
+  .tbl .pts{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+
+  /* sample case layout */
+  .case-bar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:24px;font-size:12.5px;color:var(--muted)}
+  .case-bar b{font-weight:600;color:var(--ink-2)}
+  .case-bar .num{color:var(--ink);font-weight:600}
+  .sample-grid{display:grid;grid-template-columns:minmax(0,0.88fr) minmax(0,1.12fr);gap:22px;align-items:start}
+  .doc-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .doc-card .ws-bar{height:42px}
+  .doc-card .src-doc{padding:22px 24px 24px;background:#FBFCFD;font-size:13px;line-height:1.72;color:var(--body)}
+  .src-doc .doc-kicker{font-size:11px;font-weight:600;color:var(--muted-2);letter-spacing:.04em;margin-bottom:6px}
+  .src-doc .doc-row{grid-template-columns:84px minmax(0,1fr);font-size:12.5px;padding:2.5px 0}
+  .src-doc .doc-title{font-size:15.5px;margin-bottom:12px;padding-bottom:12px}
+  .src-doc .doc-p{font-size:12.8px;margin-bottom:10px}
+  .src-doc .doc-p b{color:var(--ink);font-weight:600}
+  .src-doc .doc-ko-note{font-size:11.5px;color:var(--muted-2);margin-top:14px;padding-top:10px;border-top:1px solid var(--line-2);line-height:1.6}
+  .doc-card .doc-foot{padding:11px 24px;border-top:1px solid var(--line);background:var(--bg-soft);font-size:11.5px;color:var(--muted-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brief-card{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+  .brief-card .nd-head{padding:24px 28px 20px}
+  .brief-card .nd-body{padding:22px 28px 4px}
+  .brief-card .block{padding-bottom:22px;margin-bottom:22px}
+  .brief-card .nd-title{font-size:clamp(18px,1.9vw,21px);letter-spacing:-0.025em}
+  .brief-card .nd-foot{padding:13px 28px}
+  .brief-card .block-title{font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+  .brief-card .block-title span{letter-spacing:0}
+  .brief-card .chk th:first-child{width:116px}
+  .brief-card .chk th:nth-child(2){width:36%}
+  .brief-card .chk td{font-size:13px;line-height:1.55}
+  .glance li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:5px 0;font-size:13.5px;line-height:1.62;color:var(--ink-2);border-bottom:1px solid var(--line-2);word-break:keep-all}
+  .glance li:last-child{border-bottom:0}
+  .glance .k{font-size:11.5px;font-weight:600;color:var(--muted);padding-top:2px}
+  .glance b{color:var(--ink);font-weight:600}
+  .sub-h{font-size:11.5px;font-weight:600;color:var(--muted);margin:14px 0 8px;letter-spacing:.03em}
+  .risk li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px;line-height:1.6;color:var(--ink-2);word-break:keep-all;align-items:start}
+  .risk li:last-child{border-bottom:0}
+  .risk li b{color:var(--ink);font-weight:600}
+  .risk .tag{justify-self:start}
+  .st-flag{color:var(--warn);background:#FBF4E8;border-color:#EEDDBE}
+  .form-hint{font-size:11.5px;color:var(--muted-2);line-height:1.6}
+  .form-hint b{color:var(--ink-2);font-weight:600}
+
+  /* scoring bar */
+  .sbar{display:flex;height:8px;border-radius:2px;overflow:hidden;margin:2px 0 8px}
+  .sbar span{display:block;height:100%}
+  .sbar .s1{background:#1B64DA}
+  .sbar .s2{background:#4C84E2}
+  .sbar .s3{background:#7FA5E8}
+  .sbar .s4{background:#A9C1EE}
+  .sbar .s5{background:#C5D5F3}
+  .sbar .s6{background:#DAE4F6}
+  .sbar .s7{background:#E8EDF5}
+  .sbar .s8{background:#C4CDD8}
+  .sbar .s9{background:#D1D6DB}
+  .sbar-key{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:11.5px;color:var(--muted);margin-bottom:14px}
+  .sbar-key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+
+  /* five-part anatomy */
+  .five-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:30px}
+  .five{padding:18px 18px 20px;border-right:1px solid var(--line);min-width:0}
+  .five:last-child{border-right:0}
+  .five .no{font-size:11.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+  .five h4{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.015em;margin:7px 0 6px;line-height:1.4}
+  .five p{font-size:12.5px;line-height:1.62;color:var(--body);word-break:keep-all}
+
+  /* live snapshot feed */
+  .feed-row{grid-template-columns:44px minmax(0,1fr) 148px;gap:16px}
+  .feed-t{font-size:14px}
+  .feed-m{font-size:12px}
+  .feed-due{font-size:12.5px}
+
+  /* audience */
+  .who-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+  .who{padding:26px 26px 28px 0;border-right:1px solid var(--line);min-width:0}
+  .who + .who{padding-left:26px}
+  .who:last-child{border-right:0}
+  .who h3{font-size:16.5px;font-weight:700;letter-spacing:-0.02em;color:var(--ink);line-height:1.4;margin-bottom:9px}
+  .who p{font-size:14px;line-height:1.72;color:var(--body);word-break:keep-all}
+  .who .tag{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-bottom:8px;letter-spacing:.05em}
+
+  /* pricing */
+  .p-price b{font-size:26px}
+
+  /* contact */
+  .cform{display:grid;gap:12px}
+  .cform label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .cform input{width:100%;height:46px;padding:0 13px;border:1px solid var(--line-strong);border-radius:8px;font-size:14.5px;color:var(--ink);background:#fff;outline:none;font-family:inherit}
+  .cform input::placeholder{color:var(--muted-2)}
+  .cform input:focus{border-color:var(--ink)}
+  .cform .btn{width:100%}
+  .c-mail{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px;font-size:13px;color:var(--muted)}
+  .c-mail a{color:var(--ink);font-weight:600}
+  .c-mail a:hover{color:var(--blue)}
+  .copy-btn{appearance:none;background:none;border:0;padding:0;font-size:13px;color:var(--ink-2);font-weight:600}
+  .copy-btn:hover{color:var(--blue)}
+  .template{margin-top:10px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:13px 15px;font-size:12px;line-height:1.7;color:var(--body);white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+  @media (min-width:1181px){
+    .doc-card{position:sticky;top:84px}
+  }
+  @media (max-width:1180px){
+    .sample-grid{grid-template-columns:1fr}
+    .five-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .five:nth-child(2n){border-right:0}
+    .five:nth-child(-n+4){border-bottom:1px solid var(--line)}
+    .five:last-child{border-bottom:0}
+  }
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .who-grid{grid-template-columns:1fr}
+    .who{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .who + .who{padding-left:0}
+    .who:last-child{border-bottom:0}
+  }
+  @media (max-width:1000px){
+    .hd-mail{display:none}
+  }
+  @media (max-width:820px){
+    .hd-right{gap:12px}
+  }
+  @media (max-width:640px){
+    .five-grid{grid-template-columns:1fr}
+    .five{border-right:0;border-bottom:1px solid var(--line)}
+    .five:last-child{border-bottom:0}
+    .feed-row{grid-template-columns:44px minmax(0,1fr);gap:4px 10px}
+    .feed-due{grid-column:2;text-align:left}
+    .sample-grid{gap:16px}
+    .brief-card .nd-head{padding:20px 18px 16px}
+    .brief-card .nd-body{padding:18px 18px 2px}
+    .brief-card .nd-foot{padding:13px 18px}
+    .brief-card .chk th:first-child{width:96px}
+    .brief-card .chk thead{display:none}
+    .brief-card .chk,.brief-card .chk tbody{display:block;width:100%}
+    .brief-card .chk tr{display:block;padding:12px 0;border-bottom:1px solid var(--line-2)}
+    .brief-card .chk tr:last-child{border-bottom:0}
+    .brief-card .chk td{display:block;width:auto;padding:0;border:0;font-size:13px}
+    .brief-card .chk td:first-child{padding:0 0 6px}
+    .brief-card .chk td:nth-child(2){font-size:13.5px;margin-bottom:3px}
+    .tbl th,.tbl td{font-size:12.5px}
+    .doc-card .src-doc{padding:18px 18px 20px}
+    .risk li{grid-template-columns:1fr;gap:5px}
+    .glance li{grid-template-columns:1fr;gap:1px}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="BidScope home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3.5h8.2L19 8.3V20.5H6z"/>
+        <path d="M14.2 3.5v4.8H19"/>
+        <path d="M9 12.4h6.2M9 15.9h4"/>
+      </svg>
+      BidScope
+    </a>
+    <nav class="hd-nav" aria-label="Primary">
+      <a href="#sample">Sample brief</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="hd-right">
+      <span class="hd-mail">bidscope.kr@gmail.com</span>
+      <nav class="lang" aria-label="Language">
+        <a href="../" hreflang="ko" lang="ko">KR</a><span aria-hidden="true">|</span><span aria-current="page">EN</span>
+      </nav>
+      <a class="hd-cta" href="#contact">Free RFP assessment</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Korean public procurement · English Edition</p>
+        <h1>Before the full RFP,<br><em>know whether to bid.</em></h1>
+        <p class="hero-lead">BidScope reads KONEPS (Korea's national e-procurement system) notices and the Korean HWP·PDF proposal packages attached to them, then writes one English decision brief: eligibility and foreign-participation rules, budget and deadline, technical vs. price scoring, mandatory forms and flagged risks. Built by a 10-person Korean procurement intelligence team for international vendors and Korea-entry teams.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sample">See a real sample brief</a>
+          <a class="btn btn-ghost" href="#pricing">Pricing</a>
+        </div>
+        <p class="hero-meta">
+          <span>10-person Korean procurement team</span><span>Every point cited to the original clause</span><span>Free 1-RFP English assessment</span>
+        </p>
+      </div>
+
+      <div class="ws" aria-label="Korean KONEPS notice and BidScope English brief, side by side">
+        <div class="ws-bar">
+          <span class="ws-file"><b>HWP</b><span>R26BK01912257 · 나라장터 입찰공고문 · 제안요청서 발췌</span></span>
+          <span class="ws-bar-r">D-8 · 21 Dec 2026</span>
+        </div>
+        <div class="ws-body">
+          <div class="ws-doc">
+            <div class="doc-kicker">KONEPS ORIGINAL · KOREAN</div>
+            <div class="doc-title">입찰공고문</div>
+            <div class="doc-row"><span>공고번호</span><span>R26BK01912257-000 (재공고)</span></div>
+            <div class="doc-row"><span>건명</span><span>AI로봇 디지털 트윈 가상환경 구축 및 시뮬레이션 연동 개발 용역</span></div>
+            <div class="doc-row"><span>사업금액</span><span>289,512,000원 (VAT 포함)</span></div>
+            <div class="doc-row"><span>평가비율</span><span>기술 90 : 가격 10</span></div>
+            <div class="doc-hr"></div>
+            <p class="doc-p"><b>3. 참가자격</b> — 소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 등록 업체. 직접생산확인증명서(정보시스템개발서비스 8111159901) 및 중소기업·소상공인 확인서 소지. 공동수급 불가 · 하도급 불가.</p>
+            <p class="doc-p"><b>5. 제출</b> — 2026. 12. 29. 10:00까지 나라장터 전자제출. 제안서는 한글로 작성, A4, PDF 300MB 이하.</p>
+            <div class="doc-more">… 90일 사업 · 추정가격 263,192,727원(VAT 별도)</div>
+          </div>
+          <div class="ws-out">
+            <div class="out-head">
+              <span class="out-brand">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8.3l3.2 3.2L13 4.6"/></svg>
+                BidScope brief
+              </span>
+              <span class="out-meta">English decision memo</span>
+            </div>
+            <ol class="sum">
+              <li><span>1</span><p><b>Buyer</b> — Daegu Mechatronics &amp; Materials Institute. A 90-day SILS digital-twin simulation build for AI robots: OpenUSD / Isaac Sim, ROS 2, FMI, HILS.</p></li>
+              <li><span>2</span><p><b>Budget KRW 289.5M</b> incl. VAT (≈ USD 214K). Technical 90 : Price 10, pass mark 76.5 / 90. Requirements response alone is 20 points.</p></li>
+              <li><span>3</span><p><b>Korean SME only</b> — code 1468 + Direct Production 8111159901 + SME certificate. No consortium, no subcontracting. Korean-language proposal by 29 Dec, 10:00 KST.</p></li>
+            </ol>
+            <div class="mini-check">
+              <div class="mc-row"><span class="st st-no">Not eligible</span><span>Direct foreign bid without a qualifying Korean entity</span></div>
+              <div class="mc-row"><span class="st st-no">Prohibited</span><span>Consortium bids and subcontracting are both barred</span></div>
+              <div class="mc-row"><span class="st st-warn">Needs Review (?)</span><span>Whether a foreign-invested Korean subsidiary counts as an SME</span></div>
+            </div>
+            <div class="out-foot">
+              <span>Deadline</span><b>29 Dec 2026, 10:00 KST</b><span class="of-note">KRW 289,512,000 incl. VAT · ≈ USD 214,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REAL SAMPLE CASE ============ -->
+  <section class="section" id="sample">
+    <div class="wrap">
+      <div class="sec-head sec-row">
+        <div>
+          <p class="eyebrow">Real sample case · KONEPS notice R26BK01912257-000</p>
+          <h2>One live Korean RFP, read two ways.</h2>
+          <p>Left: the Korean notice and RFP excerpt as published. Right: the English decision brief we would deliver for the same notice — five decision sections, every point tied back to the original clause. This is a real re-tender published on 17 December 2026, not a mock-up.</p>
+        </div>
+        <p class="sec-side">Sample notice <b>R26BK01912257-000</b><br>Published 17 Dec 2026 17:01 KST · D-8 on 21 Dec 2026</p>
+      </div>
+
+      <div class="case-bar">
+        <span>Notice <b class="num">R26BK01912257-000</b></span>
+        <span>Buyer <b>Daegu Mechatronics &amp; Materials Institute (대구기계부품연구원)</b></span>
+        <span>Budget <b class="num">KRW 289,512,000 incl. VAT</b> (≈ USD 214,000)</span>
+        <span>Deadline <b class="num">29 Dec 2026, 10:00 KST</b></span>
+      </div>
+
+      <div class="sample-grid">
+        <!-- LEFT: KOREAN ORIGINAL -->
+        <article class="doc-card" aria-label="Korean KONEPS notice and RFP excerpt">
+          <div class="ws-bar">
+            <span class="ws-file"><b>HWP</b><span>입찰공고문 · 제안요청서 발췌</span></span>
+            <span class="ws-bar-r">Korean original</span>
+          </div>
+          <div class="src-doc">
+            <div class="doc-kicker">KONEPS · 나라장터 · 입찰공고</div>
+            <div class="doc-title">AI로봇 디지털 트윈 가상환경 구축 및 시뮬레이션 연동 개발 용역 (재공고)</div>
+            <div class="doc-row"><span>공고번호</span><span>R26BK01912257-000 (이전 공고 R26BK01873255-000)</span></div>
+            <div class="doc-row"><span>수요기관</span><span>재단법인 대구기계부품연구원 (대구 달서구)</span></div>
+            <div class="doc-row"><span>공고기관</span><span>조달청 대구지방조달청</span></div>
+            <div class="doc-row"><span>사업금액</span><span>289,512,000원 (부가가치세 포함)</span></div>
+            <div class="doc-row"><span>추정가격</span><span>263,192,727원 (부가가치세 제외)</span></div>
+            <div class="doc-row"><span>계약방법</span><span>제한경쟁 · 총액계약 · 협상에 의한 계약(SW사업)</span></div>
+            <div class="doc-row"><span>평가비율</span><span>기술 90 : 가격 10 (기술 85% = 76.5점 미만 협상적격 제외)</span></div>
+            <div class="doc-row"><span>사업기간</span><span>계약체결일로부터 90일 이내</span></div>
+            <div class="doc-hr"></div>
+            <p class="doc-p"><b>2. 사업개요</b> — 병원·요양원·도로·농지 등 5종 로봇 운용환경의 디지털 트윈과 시뮬레이션 연동 체계 구축. 가상환경 Asset DB 5종 이상, 물리 기반 로봇 객체 모델 5종 이상(배터리·모터·감속기·다물체 동역학·제어, FMI/FMU), 카메라·라이다 센서 모델, 가상환경·센서·로봇 양방향 폐루프 연동, 인지·판단·제어 알고리즘 연계 자율주행 시뮬레이션. OpenUSD 기반(NVIDIA Isaac Sim 또는 동등 이상)·ROS 2 연계·HILS 확장.</p>
+            <p class="doc-p"><b>3. 참가자격</b> — 소프트웨어사업자(컴퓨터관련서비스사업, 업종코드 1468) 등록 업체. 직접생산확인증명서(정보시스템개발서비스, 세부품명번호 8111159901) 및 중소기업·소상공인 확인서 소지(마감일 전일까지 유효). 사업금액 20억 원 미만으로 대기업·중견기업·상호출자제한기업집단 소속기업 참여 불가. 공동수급 불가 · 하도급 불가.</p>
+            <p class="doc-p"><b>5. 제출</b> — 2026. 12. 24. 10:00 ~ 12. 29. 10:00 나라장터 전자제출(제안서·가격입찰서 모두 제출). 제안서는 한글 작성, A4, PDF 총 300MB 이하, 동영상 시연 불가. 자격등록은 2026. 12. 28. 18:00까지.</p>
+            <p class="doc-p"><b>6. 평가</b> — 기술평가 90점: 제안사 일반현황 5 · 조직·업무분장 5 · 투입인력·이력 5 · 신용평가등급 5 · 과업이해도 10 · 추진전략 10 · 요구사항 20 · 제약사항 10 · 관리방법론 10 · 일정계획 10. 가격평가 10점.</p>
+            <div class="doc-ko-note">Excerpt, condensed from the KONEPS notice and attached RFP. The Korean original is the authoritative source.</div>
+          </div>
+          <div class="doc-foot"><span>Source: KONEPS (나라장터) · 조달청 대구지방조달청</span><span>R26BK01912257-000</span></div>
+        </article>
+
+        <!-- RIGHT: BID SCOPE ENGLISH BRIEF -->
+        <article class="nd brief-card" aria-label="BidScope English decision brief">
+          <header class="nd-head">
+            <p class="nd-tagline"><b>Restricted bidding</b><span>Negotiated contract (SW)</span><span>Re-tender</span><span class="nd-no">Brief ref. R26BK01912257-000 · prepared 21 Dec 2026</span></p>
+            <h3 class="nd-title">BidScope English Decision Brief</h3>
+            <dl class="meta-grid">
+              <div class="meta-cell"><dt>Buyer</dt><dd>Daegu Mechatronics &amp; Materials Institute<small>Daegu, Korea · PPS Daegu Regional Office</small></dd></div>
+              <div class="meta-cell"><dt>Budget</dt><dd>KRW 289,512,000<small>incl. VAT · ≈ USD 214,000 at 1,350 KRW/USD</small></dd></div>
+              <div class="meta-cell"><dt>Deadline</dt><dd>29 Dec 2026, 10:00 KST<small>Opens 24 Dec, 10:00 · bid opening 29 Dec, 11:00</small></dd></div>
+            </dl>
+          </header>
+          <div class="nd-body">
+
+            <section class="block">
+              <h4 class="block-title"><span>01</span>What the buyer is purchasing</h4>
+              <ul class="glance">
+                <li><span class="k">Scope</span><p>A Software-in-the-Loop (SILS) digital-twin environment for AI robots: 5+ virtual environment assets (hospital, care home, road, farmland and others), 5+ physics-based robot object models (battery, motor, reducer, multi-body dynamics, control; FMI/FMU), camera and LiDAR sensor models, and a two-way closed loop between environment, sensors and robot. OpenUSD-based (NVIDIA Isaac Sim or equivalent), ROS 2 integration, HILS-ready.</p></li>
+                <li><span class="k">Deliverables</span><p>Asset specification (1), robot and sensor model specification (1), kick-off, interim and final reports (one each).</p></li>
+                <li><span class="k">Contract</span><p>Restricted competitive bidding · total fixed price · negotiated contract (SW project) · within 90 days of signing. Re-tender of R26BK01873255-000.</p></li>
+              </ul>
+            </section>
+
+            <section class="block">
+              <h4 class="block-title"><span>02</span>Budget &amp; timeline</h4>
+              <table class="tbl">
+                <thead><tr><th>Budget line</th><th class="r">KRW</th><th class="r">Approx. USD</th></tr></thead>
+                <tbody>
+                  <tr class="total"><td>Project amount (incl. VAT)</td><td class="r">289,512,000</td><td class="r">$214,000</td></tr>
+                  <tr><td>Estimated price (excl. VAT)</td><td class="r">263,192,727</td><td class="r">$195,000</td></tr>
+                  <tr><td>Allocated budget</td><td class="r">292,022,290</td><td class="r">$216,000</td></tr>
+                </tbody>
+              </table>
+              <div class="sub-h">KEY DATES (KST)</div>
+              <div class="tl">
+                <div class="tl-item"><div class="d">Thu 24 Dec, 10:00</div><div class="w">Electronic submission opens</div><div class="t">KONEPS · PDF only</div></div>
+                <div class="tl-item"><div class="d">Mon 28 Dec, 18:00</div><div class="w">Qualification registration closes</div><div class="t">Bidder must be registered on KONEPS</div></div>
+                <div class="tl-item"><div class="d">Tue 29 Dec, 10:00</div><div class="w">Proposal and price bid close</div><div class="t">Bid opening 11:00 · delivery 90 days from signing</div></div>
+              </div>
+              <p class="form-hint" style="margin-top:10px">USD at 1,350 KRW/USD (Korea Eximbank base rate, 18 December 2026). Indicative only.</p>
+            </section>
+
+            <section class="block">
+              <h4 class="block-title"><span>03</span>Eligibility &amp; foreign / consortium rules</h4>
+              <table class="chk">
+                <thead><tr><th>Ruling</th><th>Rule in the notice</th><th>What it means for a non-Korean bidder</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="st st-warn">Needs Review (?)</span></td><td>Korean Software Business registration (industry code 1468)</td><td>A foreign company without a Korean-registered entity holding code 1468 cannot bid. A Korean subsidiary must hold the registration in its own name.</td></tr>
+                  <tr><td><span class="st st-warn">Needs Review (?)</span></td><td>Direct Production Confirmation Certificate — Information System Development Services (8111159901)</td><td>Must be valid by 28 Dec 2026, the day before the deadline. Issued against a Korean production site, so most foreign vendors reach it only through a Korean SME partner or subsidiary. Confirm before bid prep.</td></tr>
+                  <tr><td><span class="st st-warn">Needs Review (?)</span></td><td>SME / Small Business Confirmation Certificate · project under KRW 2.0bn</td><td>Large enterprises, mid-sized enterprises and mutual-investment-restricted group affiliates are excluded. The notice does not say how a foreign-invested Korean entity is classified — confirm before relying on it.</td></tr>
+                  <tr><td><span class="st st-no">Prohibited</span></td><td>Consortium bids not allowed (공동수급 불가)</td><td>No joint venture or consortium with a Korean partner. The bidder must perform alone on paper.</td></tr>
+                  <tr><td><span class="st st-no">Prohibited</span></td><td>Subcontracting not allowed (하도급 불가)</td><td>The prime contractor cannot pay you as a subcontractor under this contract. A licence or supply agreement outside the contract is a separate question for your counsel.</td></tr>
+                  <tr><td><span class="st st-info">Hard rule</span></td><td>Proposal in Korean · A4 · PDF ≤ 300 MB · no video demo</td><td>Budget Korean-writing and translation time. Both the proposal and the price bid are mandatory; missing either makes the bid invalid.</td></tr>
+                </tbody>
+              </table>
+              <p class="form-hint" style="margin-top:10px">Verdict for this notice: <b>no direct bid by a foreign entity</b>. The practical route is a qualified Korean SME prime that buys or licenses your simulation stack.</p>
+            </section>
+
+            <section class="block">
+              <h4 class="block-title"><span>04</span>Scoring breakdown — Technical 90 : Price 10</h4>
+              <div class="sbar" aria-hidden="true">
+                <span class="s1" style="width:20%"></span>
+                <span class="s2" style="width:10%"></span>
+                <span class="s3" style="width:10%"></span>
+                <span class="s4" style="width:10%"></span>
+                <span class="s5" style="width:10%"></span>
+                <span class="s6" style="width:10%"></span>
+                <span class="s7" style="width:15%"></span>
+                <span class="s8" style="width:5%"></span>
+                <span class="s9" style="width:10%"></span>
+              </div>
+              <div class="sbar-key">
+                <span><i style="background:#1B64DA"></i>Requirements 20</span>
+                <span><i style="background:#4C84E2"></i>Understanding 10</span>
+                <span><i style="background:#7FA5E8"></i>Strategy 10</span>
+                <span><i style="background:#A9C1EE"></i>Constraints 10</span>
+                <span><i style="background:#C5D5F3"></i>Methodology 10</span>
+                <span><i style="background:#DAE4F6"></i>Schedule 10</span>
+                <span><i style="background:#E8EDF5"></i>Company &amp; staff 15</span>
+                <span><i style="background:#C4CDD8"></i>Credit 5</span>
+                <span><i style="background:#D1D6DB"></i>Price 10</span>
+              </div>
+              <table class="tbl">
+                <thead><tr><th>Technical evaluation (90 points · pass mark 76.5)</th><th class="r">Points</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Requirements response</b> (요구사항)<small>SFR / PER items — a 1:1 response table is the core of the proposal</small></td><td class="r score">20</td></tr>
+                  <tr><td>Task understanding (과업이해도)</td><td class="r score">10</td></tr>
+                  <tr><td>Implementation strategy (추진전략)</td><td class="r score">10</td></tr>
+                  <tr><td>Constraints &amp; compliance (제약사항)</td><td class="r score">10</td></tr>
+                  <tr><td>Management methodology (관리방법론)</td><td class="r score">10</td></tr>
+                  <tr><td>Schedule plan (일정계획)</td><td class="r score">10</td></tr>
+                  <tr><td>Company profile, organisation, assigned staff (일반현황 5 · 조직·업무분장 5 · 투입인력·이력 5)</td><td class="r score">15</td></tr>
+                  <tr><td>Credit rating (신용평가등급)</td><td class="r score">5</td></tr>
+                  <tr class="total"><td>Technical total · below 85% (76.5) is excluded from negotiation</td><td class="r score">90</td></tr>
+                </tbody>
+              </table>
+              <div class="sub-h">PRICE (10 POINTS)</div>
+              <ul class="risk">
+                <li><span class="st st-info">Price rule</span><p>Only bids at or below the project amount (<b>KRW 289,512,000</b>) can become negotiation-eligible.</p></li>
+                <li><span class="st st-warn">Low-price rule</span><p>A bid below <b>80% of the project amount</b> (KRW 231,609,600) receives only <b>30% of the maximum price score</b>. Price is 10 points; the bid is decided on the 90 technical points.</p></li>
+              </ul>
+            </section>
+
+            <section class="block">
+              <h4 class="block-title"><span>05</span>Mandatory forms checklist</h4>
+              <table class="chk">
+                <thead><tr><th>Status</th><th>Item</th><th>Format · channel · due</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="st st-info">Required</span></td><td>Qualitative proposal, quantitative proposal and presentation summary (제안요약서)</td><td>PDF on KONEPS · Korean · A4 · total ≤ 300 MB · with supporting evidence</td></tr>
+                  <tr><td><span class="st st-no">Invalid if missing</span></td><td>Price bid (가격입찰서), entered separately on KONEPS</td><td>Missing either the proposal or the price bid makes the bid invalid</td></tr>
+                  <tr><td><span class="st st-warn">By 28 Dec, 18:00</span></td><td>KONEPS bidder qualification registration</td><td>Name and representative must match corporate registry and business registration</td></tr>
+                  <tr><td><span class="st st-info">Required</span></td><td>Direct Production Confirmation Certificate (8111159901)</td><td>Valid through 28 Dec 2026 (day before the deadline) · Information System Development Services</td></tr>
+                  <tr><td><span class="st st-info">Required</span></td><td>SME / Small Business Confirmation Certificate</td><td>Valid through 28 Dec 2026 (day before the deadline) · or proof of application with issuance documents</td></tr>
+                  <tr><td><span class="st st-info">Required</span></td><td>Software Business General Status Confirmation (latest financial year)</td><td>소프트웨어사업자 일반현황 관리확인서</td></tr>
+                  <tr><td><span class="st st-info">Required</span></td><td>Corporate registry extract and business registration certificate</td><td>Copies · 등기사항전부증명서, 사업자등록증</td></tr>
+                  <tr><td><span class="st st-info">Required</span></td><td>Credit rating confirmation and employment certificates for assigned staff</td><td>신용평가등급확인서 · 참여인력 재직증명서</td></tr>
+                  <tr><td><span class="st st-info">Conditional</span></td><td>Bid bond · contract bond · defect warranty</td><td>Bid bond 5% only for restricted bidders (otherwise a waiver note); contract bond per Enforcement Decree Art. 50; 1-year defect warranty, 2% deposit</td></tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section class="block">
+              <h4 class="block-title"><span>06</span>Risk flags</h4>
+              <ul class="risk">
+                <li><span class="st st-warn">Needs Review (?)</span><p><b>Foreign-invested entity status.</b> The notice excludes large and mid-sized firms but does not say how a foreign-invested Korean subsidiary is classified. Confirm SME status and Direct Production eligibility before spending any proposal time.</p></li>
+                <li><span class="st st-no">Hard rule</span><p><b>No consortium, no subcontracting.</b> Do not build a team that assumes a joint bid or a subcontract. Any supply or licence route sits outside this contract.</p></li>
+                <li><span class="st st-warn">Needs Review (?)</span><p><b>Korean-language proposal, five working days.</b> With a 29 Dec 10:00 deadline (D-8 on 21 Dec), the RFP requires Korean text, A4, PDF ≤ 300 MB and no video demo. Line up Korean drafting now.</p></li>
+                <li><span class="st st-warn">Needs Review (?)</span><p><b>Certificate validity dates.</b> Direct Production and SME certificates must be valid by the day before the deadline (28 Dec). If the SME certificate is not yet issued, proof of application with issuance documents is the fallback.</p></li>
+                <li><span class="st st-warn">Needs Review (?)</span><p><b>Twenty document-driven technical points.</b> Company profile (5), organisation (5), assigned staff (5) and credit rating (5) are 20 of the 90 technical points and depend on paperwork rather than ideas.</p></li>
+                <li><span class="st st-no">Hard rule</span><p><b>Evaluator contact and data rules.</b> Contact with an evaluation committee member before evaluation costs 5 points; this is a data non-disclosure project. A name or representative mismatch with the registration also invalidates the bid.</p></li>
+              </ul>
+            </section>
+
+          </div>
+          <footer class="nd-foot">
+            <a href="https://work.00data.kr/projects/R26BK01912257" target="_blank" rel="noopener">Notice summary page ↗</a>
+            <a href="https://wizbid.co.kr/user/bid/ntce/R26BK01912257/000" target="_blank" rel="noopener">Scoring table ↗</a>
+            <a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">KONEPS ↗</a>
+            <span class="src">Source: KONEPS notice R26BK01912257-000 · Public Procurement Service open data. Sample brief for demonstration; the Korean original governs.</span>
+          </footer>
+        </article>
+      </div>
+
+      <div class="sub-head" style="margin-top:40px">
+        <h3>The five decision sections in every brief</h3>
+        <span>Plus a short scope summary on the cover</span>
+      </div>
+      <div class="five-grid" style="margin-top:0">
+        <div class="five"><span class="no">01</span><h4>Eligibility &amp; foreign rules</h4><p>License codes, certificates, size limits, consortium and subcontracting bans — each with a verdict for your Korean entity or partner.</p></div>
+        <div class="five"><span class="no">02</span><h4>Budget &amp; timeline</h4><p>Project amount, VAT, estimated price and USD equivalent; registration, submission, opening and delivery dates.</p></div>
+        <div class="five"><span class="no">03</span><h4>Scoring breakdown</h4><p>Technical vs. price weights, every sub-criterion and the pass mark; where the points are actually won.</p></div>
+        <div class="five"><span class="no">04</span><h4>Mandatory forms</h4><p>Every document, format, language, file size and channel, in the order the bidder needs it.</p></div>
+        <div class="five"><span class="no">05</span><h4>Risk flags</h4><p>Clauses that can disqualify a bid or cost points; ambiguous ones marked Needs Review (?) with the clause to check.</p></div>
+      </div>
+
+      <!-- live snapshot feed -->
+      <div class="sub-block">
+        <div class="sub-head">
+          <h3>Also open on KONEPS</h3>
+          <span>Snapshot 21 Dec 2026 · USD at 1,350 KRW/USD · English headlines by BidScope</span>
+        </div>
+        <div class="feed">
+          <div class="feed-row">
+            <span class="feed-d">D-1</span>
+            <div><div class="feed-t">AI &amp; RPA agentic automation build</div><div class="feed-m"><span>R26BK01898596-001 · AI &amp; data</span><span>Chonnam National University Information HQ</span><span>KRW 300,000,000 incl. VAT (~$222,000) · consortium permitted</span></div></div>
+            <span class="feed-due">22 Dec 2026, 10:00</span>
+          </div>
+          <div class="feed-row">
+            <span class="feed-d">D-2</span>
+            <div><div class="feed-t">Integrated website redesign</div><div class="feed-m"><span>R26BK01808639-000 · Web &amp; SW</span><span>Hanshin University</span><span>Est. KRW 345,454,545 / budget KRW 380,000,000 incl. VAT (~$281,000) · Technical 90 : Price 10 · no consortium or subcontracting</span></div></div>
+            <span class="feed-due">23 Dec 2026, 11:00</span>
+          </div>
+          <div class="feed-row">
+            <span class="feed-d">D-7</span>
+            <div><div class="feed-t">AI competency certification content (UAIC levels 1–2): development and operation</div><div class="feed-m"><span>R26BK01907010-000 · AI &amp; education</span><span>Ulsan University Industry-Academic Cooperation Foundation</span><span>Est. KRW 44,527,273 / allocated KRW 48,980,000 (~$36,000) · Technical 80 : Price 20</span></div></div>
+            <span class="feed-due">28 Dec 2026, 10:00</span>
+          </div>
+          <div class="feed-row">
+            <span class="feed-d">D-9</span>
+            <div><div class="feed-t">Local theme district (Seongangil) branding development and merchandise production — urgent</div><div class="feed-m"><span>R26BK01910686-000 · Design &amp; branding</span><span>Ollim Communications</span><span>Est. KRW 100,000,000 / budget KRW 110,000,000 (~$81,000) · Technical 90 : Price 10 · no regional limit · no consortium</span></div></div>
+            <span class="feed-due">30 Dec 2026, 14:00</span>
+          </div>
+          <div class="feed-row">
+            <span class="feed-d">D-22</span>
+            <div><div class="feed-t">Generative AI service provision</div><div class="feed-m"><span>R26BK01899999-000 · AI &amp; SW</span><span>Pusan National University</span><span>Est. KRW 449,545,455 / allocated KRW 498,568,200 (~$369,000) · restricted, negotiated (SW)</span></div></div>
+            <span class="feed-due">12 Jan 2027, 10:00</span>
+          </div>
+          <div class="feed-row">
+            <span class="feed-d">D-32</span>
+            <div><div class="feed-t">Website renewal</div><div class="feed-m"><span>R26BK01898590-000 · Web &amp; SW</span><span>ChildFund Korea (초록우산 어린이재단)</span><span>Budget KRW 800,000,000 (~$593,000) · requires a single KRW 800M website project in the last 5 years</span></div></div>
+            <span class="feed-due">22 Jan 2027, 11:00</span>
+          </div>
+        </div>
+        <p class="list-note" style="padding-left:2px">Deadlines are Korea Standard Time (UTC+9). Amounts and eligibility are from the published notices; open the notice number on KONEPS for the Korean original before acting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHO ============ -->
+  <section class="section" id="who" style="border-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Who it is for</p>
+        <h2>For teams that sell into Korea but do not read Korean tenders daily.</h2>
+      </div>
+      <div class="who-grid">
+        <article class="who">
+          <span class="tag">INTERNATIONAL VENDORS</span>
+          <h3>Software, AI and hardware firms</h3>
+          <p>See which Korean public tenders are open to your technology — and which are closed before price is even discussed — without translating 100-page HWP files first.</p>
+        </article>
+        <article class="who">
+          <span class="tag">KOREA-ENTRY TEAMS</span>
+          <h3>Foreign-invested SMEs and new Korean entities</h3>
+          <p>Test your Korean entity's industry codes, certificates and track record against live notices before you hire a bid writer or commit sales time.</p>
+        </article>
+        <article class="who">
+          <span class="tag">GLOBAL INTEGRATORS</span>
+          <h3>Firms working through a Korean partner</h3>
+          <p>Know when consortium and subcontracting are barred, what your partner must hold, and where your stack fits in the scoring table.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW ============ -->
+  <section class="section soft" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">How it works</p>
+        <h2>We read the Korean notice and the RFP attached to it, so your team can decide.</h2>
+        <p>Collecting KONEPS notices is the easy part. The work is in the attachments: eligibility clauses, scoring tables and forms buried in 50–150 pages of Korean HWP, HWPX and PDF. BidScope turns that into one English brief you can act on.</p>
+      </div>
+      <div class="how-rows">
+        <div class="how-row">
+          <span class="how-num">01</span>
+          <h3>KONEPS scan, every 20 minutes</h3>
+          <p>Bid notices, pre-specifications (사전규격), procurement plans and award data are collected from the open KONEPS feed and filtered by industry code, region, budget and keyword.</p>
+        </div>
+        <div class="how-row">
+          <span class="how-num">02</span>
+          <h3>Notice and attached RFP, read together</h3>
+          <p>The notice is only the cover page. We read it with the attached request for proposal (제안요청서) and work statement (과업지시서), then write one English brief. Scanned pages that cannot be read are flagged for manual review.</p>
+        </div>
+        <div class="how-row">
+          <span class="how-num">03</span>
+          <h3>Eligibility and foreign-participation check</h3>
+          <p>License codes, Direct Production Confirmation, SME limits, regional restrictions, consortium and subcontracting bans and proposal language are mapped against your Korean entity or partner: Eligible, Not eligible, or Needs Review (?).</p>
+        </div>
+        <div class="how-row">
+          <span class="how-num">04</span>
+          <h3>Scoring, forms and risk flags</h3>
+          <p>Technical vs. price weights, sub-criteria points, the pass mark, mandatory forms and submission channels are listed in the order the bidder needs them — with every risk flag tied to the clause it came from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPARE ============ -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What this replaces</p>
+        <h2>Translation gives you words. A brief gives you a decision.</h2>
+      </div>
+      <table class="cmp">
+        <colgroup><col style="width:15%"><col style="width:27%"><col style="width:29%"><col style="width:29%"></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Compare</th>
+            <th scope="col">Machine translation<small>Papago · DeepL · Google Translate</small></th>
+            <th scope="col">Korean bid consultant<small>Human agency, Korean-language</small></th>
+            <th scope="col" class="us">BidScope English Edition<small>Korean procurement intelligence team</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Cost</td>
+            <td>Free to low</td>
+            <td>High per bid or success fee</td>
+            <td>Free 1-RFP assessment · KRW 99,000–290,000 a month</td>
+          </tr>
+          <tr>
+            <td>Output</td>
+            <td><strong>Every word, no verdict</strong>Line-by-line English of the Korean text; structure, scoring and traps stay buried</td>
+            <td><strong>Advice and proposal support</strong>Delivered in Korean, by people you brief first</td>
+            <td><strong>Written English decision brief</strong>Five sections, with the clause behind every point</td>
+          </tr>
+          <tr>
+            <td>Foreign &amp; consortium rules</td>
+            <td>You work them out yourself</td>
+            <td>Covered</td>
+            <td>Each rule gets a verdict for your Korean entity or partner</td>
+          </tr>
+          <tr>
+            <td>Ambiguity</td>
+            <td>Silently translated</td>
+            <td>Verbal</td>
+            <td>Flagged <b>Needs Review (?)</b> with the source clause</td>
+          </tr>
+          <tr>
+            <td>Speed</td>
+            <td>Instant, unread</td>
+            <td>Days per RFP</td>
+            <td>2 business days for the free assessment</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="cmp-note">BidScope does not write the final proposal, sign contracts or submit bids. Those remain with your Korean entity or partner on KONEPS. We do not contact evaluation committees.</p>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section soft" id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>One avoided dead-end pays for the year.</h2>
+        <p>Prices are set in Korean won (VAT included); USD amounts are converted at 1,350 KRW/USD (Korea Eximbank base rate, 18 December 2026) and are indicative. Invoices are issued in KRW. No contract, no lock-in — cancel any time. For scale, Pro costs KRW 290,000 a month, about 0.1% of the KRW 289.5M sample notice above.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-h"><h3>Pilot</h3></div>
+          <p class="p-for">A first look at one live notice, then two weeks of monitoring</p>
+          <div class="p-price"><b>0</b><span>KRW / 2 weeks</span></div>
+          <div class="p-vat">≈ USD 0 · no card, no account</div>
+          <ul class="p-list">
+            <li><b>Free 1-RFP English assessment</b> on any live notice</li>
+            <li>2-week KONEPS monitoring, up to 5 English briefs</li>
+            <li>Eligibility verdict for your Korean entity or partner</li>
+            <li>One scoring &amp; go/no-go memo</li>
+            <li>Deadline alerts at D-3 and D-1</li>
+            <li class="off">Proposal outline draft</li>
+            <li class="off">Team sharing</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm p-btn" href="#contact">Request assessment</a>
+        </div>
+
+        <div class="plan">
+          <div class="plan-h"><h3>Starter</h3></div>
+          <p class="p-for">One analyst or Korea desk watching a few categories</p>
+          <div class="p-price"><b>99,000</b><span>KRW / month</span></div>
+          <div class="p-vat">≈ USD 73 / month · VAT included</div>
+          <ul class="p-list">
+            <li>15 English briefs a month</li>
+            <li>3 profiles (keywords, industry codes, regions)</li>
+            <li>Five-section brief per notice, with clause citations</li>
+            <li>Eligibility check against your Korean entity</li>
+            <li>Deadline alerts at D-3, D-1 and day of</li>
+            <li>Email support, 1 business day</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm p-btn" href="#contact">Start with Starter</a>
+        </div>
+
+        <div class="plan featured">
+          <div class="plan-h"><h3>Pro</h3><span>Recommended</span></div>
+          <p class="p-for">Vendors and Korea-entry teams bidding regularly</p>
+          <div class="p-price"><b>290,000</b><span>KRW / month</span></div>
+          <div class="p-vat">≈ USD 215 / month · VAT included</div>
+          <ul class="p-list">
+            <li><b>Unlimited English briefs</b> (notice + attachments)</li>
+            <li>Unlimited profiles and pre-specification alerts</li>
+            <li>Requirement-response matrix and scoring map</li>
+            <li><b>Proposal outline draft, 5 a month</b> (EN + KR headings)</li>
+            <li>3 team seats</li>
+            <li>Priority email support</li>
+          </ul>
+          <a class="btn btn-primary btn-sm p-btn" href="#contact">Request Pro</a>
+        </div>
+
+        <div class="plan">
+          <div class="plan-h"><h3>Team</h3></div>
+          <p class="p-for">Foreign vendors managing several Korean partners or business units</p>
+          <div class="p-price"><b>Custom</b></div>
+          <div class="p-vat">Annual or per-seat · quoted by email</div>
+          <ul class="p-list">
+            <li>Everything in Pro</li>
+            <li>10 seats, multiple Korean entities</li>
+            <li>Unlimited proposal outline drafts</li>
+            <li>Data API and MCP link (Claude, ChatGPT)</li>
+            <li>Onboarding call with a Korean procurement analyst</li>
+            <li>Custom deadline alerts, up to 3 a day</li>
+          </ul>
+          <a class="btn btn-ghost btn-sm p-btn" href="mailto:bidscope.kr@gmail.com?subject=Team%20plan%20quote%20%E2%80%94%20BidScope%20English%20Edition">Ask for a quote</a>
+        </div>
+      </div>
+
+      <div class="p-notes">
+        <span>Cancel any time — billing stops at the next cycle</span>
+        <span>7-day full refund if no brief has been delivered</span>
+        <span>VAT included for Korean entities · invoice in KRW</span>
+        <span>Every brief cites the notice number and clause</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="faq-left">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions before you send a notice.</h2>
+        <p>Still unsure? Email us the notice number and ask.</p>
+        <a href="mailto:bidscope.kr@gmail.com">bidscope.kr@gmail.com</a>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>How accurate is the English brief?</summary>
+          <p class="faq-a">Every point carries the notice number and the clause or page it came from. When the RFP is ambiguous or silent — for example, whether a foreign-invested Korean subsidiary counts as an SME — the brief says Needs Review (?) instead of guessing. The Korean original always governs, and we link to it.</p>
+        </details>
+        <details>
+          <summary>Can a foreign company bid on Korean public tenders?</summary>
+          <p class="faq-a">It depends on the notice. Some tenders allow foreign bidders under Korea's WTO GPA and FTA commitments. Many negotiated software, AI and design service tenders require a Korean-registered Software Business (code 1468), an SME certificate and a Direct Production Confirmation Certificate. The brief tells you which rules apply and what route remains: direct bid, a qualified Korean prime, or no practical route.</p>
+        </details>
+        <details>
+          <summary>Can we work with a Korean partner if consortia are banned?</summary>
+          <p class="faq-a">The brief states when consortiums or subcontracting are prohibited — the sample notice above prohibits both. In that case the contract cannot name you as a partner or subcontractor. Any licence or supply arrangement sits outside the contract and should be reviewed by your own counsel; we flag the clause and the commercial implication, not a legal opinion.</p>
+        </details>
+        <details>
+          <summary>What formats are Korean RFPs in?</summary>
+          <p class="faq-a">Korean, mostly HWP, HWPX and PDF: a KONEPS notice plus an attached request for proposal (제안요청서) and work statement (과업지시서), often 50–150 pages with scoring tables and forms buried inside. We read the notice and the attachments; scanned pages that cannot be read are flagged for manual review.</p>
+        </details>
+        <details>
+          <summary>Which notices do you cover?</summary>
+          <p class="faq-a">KONEPS bid notices (입찰공고), pre-specifications (사전규격) and procurement plans (발주계획) for software, AI and data, web, design, branding and research services. Construction and goods tenders appear in the radar feed, but briefs focus on negotiated service contracts scored on proposals.</p>
+        </details>
+        <details>
+          <summary>Do you write the proposal or submit the bid?</summary>
+          <p class="faq-a">No. We deliver the decision brief, requirement-response matrix and outline headings. The Korean entity or partner writes, signs and submits on KONEPS. We do not contact evaluation committees: in Korea, pre-contact with an evaluator can cost 5 points and put the bid at risk.</p>
+        </details>
+        <details>
+          <summary>How is our information handled, and how is payment invoiced?</summary>
+          <p class="faq-a">Your company profile, partner details and documents are used only to check eligibility and write your briefs; they are not shared or published. An NDA is available on request. Invoices are issued in KRW, with VAT included for Korean entities. USD figures on this page are budget indications at 1,350 KRW/USD; for payment from a non-Korean entity, ask by email and we will confirm the available method.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact" style="border-top:0;padding-top:0">
+    <div class="wrap">
+      <div class="pilot-box">
+        <div>
+          <p class="eyebrow">Free 1-RFP English assessment · 2-week pilot</p>
+          <h2>Send one notice number.<br>Get an English decision brief.</h2>
+          <p>Email the notice number (for example <b>R26BK01912257</b>) or its KONEPS link, plus one line on what your company does and whether you have a Korean entity or partner. We reply within one business day. If the notice is not open to foreign participation, the brief will say so plainly.</p>
+          <p style="margin-top:12px;font-size:13.5px;color:var(--muted)">No card, no account. The assessment is delivered within 2 business days of a complete request.</p>
+        </div>
+        <div>
+          <form class="cform" id="assessment-form" novalidate>
+            <div>
+              <label for="assess-notice">Notice number or KONEPS link</label>
+              <input id="assess-notice" name="notice" type="text" autocomplete="off" placeholder="e.g. R26BK01912257">
+            </div>
+            <div>
+              <label for="assess-company">What your company does — one line</label>
+              <input id="assess-company" name="company" type="text" autocomplete="organization" placeholder="e.g. robotics simulation software, 40 staff">
+            </div>
+            <button class="btn btn-primary" type="submit">Open email request</button>
+            <p class="form-note" id="assess-msg" role="status" aria-live="polite">Opens your email app with a draft to <a href="mailto:bidscope.kr@gmail.com" style="color:var(--ink-2);font-weight:600">bidscope.kr@gmail.com</a>. Nothing is sent or stored by this page.</p>
+          </form>
+          <div class="c-mail">
+            <span>Prefer plain email?</span>
+            <a href="mailto:bidscope.kr@gmail.com">bidscope.kr@gmail.com</a>
+            <button class="copy-btn" type="button" id="copy-mail">Copy email address</button>
+          </div>
+          <div class="template" id="mail-template">Subject: Free 1-RFP English assessment — [notice number]
+1. Notice number or KONEPS link:
+2. What we sell (one line):
+3. Korean entity or partner (if any):
+4. Deadline we are working to:</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3.5h8.2L19 8.3V20.5H6z"/>
+            <path d="M14.2 3.5v4.8H19"/>
+            <path d="M9 12.4h6.2M9 15.9h4"/>
+          </svg>
+          BidScope
+        </a>
+        <p>Korean public procurement intelligence, written in English. A 10-person team in Korea reading KONEPS notices and attached RFPs for international vendors and Korea-entry teams. Data snapshot: 21 December 2026, from Public Procurement Service open data.</p>
+      </div>
+      <div class="foot-col">
+        <h4>On this page</h4>
+        <ul>
+          <li><a href="#sample">Sample brief</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Free assessment</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Sample notice</h4>
+        <ul>
+          <li><a href="https://work.00data.kr/projects/R26BK01912257" target="_blank" rel="noopener">R26BK01912257 summary ↗</a></li>
+          <li><a href="https://wizbid.co.kr/user/bid/ntce/R26BK01912257/000" target="_blank" rel="noopener">R26BK01912257 scoring ↗</a></li>
+          <li><a href="https://www.g2b.go.kr/" target="_blank" rel="noopener">KONEPS (나라장터) ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p><b>BidScope</b> — Korean public RFP intelligence, English Edition · Contact bidscope.kr@gmail.com</p>
+      <p>BidScope is an independent product and is not affiliated with the Public Procurement Service (조달청) or KONEPS. Notice data is drawn from public KONEPS bid notices and third-party summary pages, verified on 21 December 2026. Briefs are for decision support only and are not legal advice; eligibility, deadlines, forms and scoring are governed by the original Korean notice and RFP. Prices are shown in KRW (VAT included) with indicative USD equivalents at 1,350 KRW/USD (Korea Eximbank base rate, 18 December 2026).</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // assessment request -> mailto draft
+  var form = document.getElementById('assessment-form');
+  var msg = document.getElementById('assess-msg');
+  if (form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var notice = (document.getElementById('assess-notice').value || '').trim();
+      var company = (document.getElementById('assess-company').value || '').trim();
+      if (!notice) {
+        msg.textContent = 'Enter a notice number or KONEPS link first.';
+        document.getElementById('assess-notice').focus();
+        return;
+      }
+      var subject = 'Free 1-RFP English assessment — ' + notice;
+      var body = 'Hello BidScope team,\n\n1. Notice number or KONEPS link: ' + notice + '\n2. What we sell (one line): ' + (company || '') + '\n3. Korean entity or partner (if any): \n4. Deadline we are working to: \n\nPlease send the English assessment.\n';
+      window.location.href = 'mailto:bidscope.kr@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      msg.textContent = 'Opening your email app with the draft. If nothing opens, write to bidscope.kr@gmail.com directly.';
+    });
+  }
+
+  // copy email address
+  var copyBtn = document.getElementById('copy-mail');
+  function flash(btn, text){
+    var old = btn.textContent;
+    btn.textContent = text;
+    setTimeout(function(){ btn.textContent = old; }, 1600);
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var mail = 'bidscope.kr@gmail.com';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(function(){ flash(copyBtn, 'Copied'); }, function(){
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+            flash(copyBtn, 'Copied');
+          } catch (e) { flash(copyBtn, 'Copy failed'); }
+        });
+      } else {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = mail; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          flash(copyBtn, 'Copied');
+        } catch (e) { flash(copyBtn, 'Copy failed'); }
+      }
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
