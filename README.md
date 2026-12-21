@@ -1,30 +1,31 @@
-# BidScope — 공공입찰 RFP 레이더 (데모)
+# BidScope — Korean public-procurement RFP radar (demo)
 
-[English](README.en.md)
+[Korean](README.ko.md)
 
-중소 IT·웹·디자인·용역사가 나라장터 공고와 첨부 과업지시서·제안요청서(RFP)를 빠르게 파악할 수 있도록 돕는 공공입찰 AI 레이더의 정적 데모입니다.
+A static demo of a public-procurement radar for small IT, web, design and
+service firms that need to read KONEPS/G2B notices and attached RFPs quickly.
 
-- 국문 데모: <https://eunbino.github.io/bidscope-rfp-radar/>
+- Korean demo: <https://eunbino.github.io/bidscope-rfp-radar/>
 - English edition: <https://eunbino.github.io/bidscope-rfp-radar/en/>
 
-## 데모에 담긴 것
+## What the demo shows
 
-- 나라장터 공고·첨부 RFP 3분 요약 예시
-- 자격요건 O/X 체크리스트
-- 예상 투찰 전략 정리
-- 실제 접수 중인 공고 3건 기반 데모
+- A three-minute brief of a KONEPS notice and its attached RFP
+- Eligibility checklist (pass / fail)
+- Suggested bidding strategy
+- Three real open notices used as the sample set
 
-## 파일
+## Files
 
-- `index.html` — 국문 정적 데모 한 파일 (외부 빌드 불필요)
+- `index.html` — Korean static demo, one file, no build step
 - `en/index.html` — English edition
-- 둘 다 정적 HTML만으로 동작하며 서버나 빌드가 필요 없습니다.
+- Both are plain static HTML; no server or build is required.
 
-## 같이 보기
+## Related
 
-- [kr-rfp-parser](https://github.com/eunbino/kr-rfp-parser) — 공고문 텍스트에서 금액·평가 비율·마감일을 뽑는 규칙 기반 파서
-- [kr-biz-validator](https://github.com/eunbino/kr-biz-validator) — 사업자등록번호·부가세·영업일 검증 도구
+- [kr-rfp-parser](https://github.com/eunbino/kr-rfp-parser) — rule-based parser for amounts, evaluation weights and deadlines in notice text
+- [kr-biz-validator](https://github.com/eunbino/kr-biz-validator) — business number, VAT and business-day helpers
 
-> 제품 시연용 데모이며, 표시된 공고 정보는 공개 입찰공고를 바탕으로 한 예시입니다. 문의: bidscope.kr@gmail.com
+> Product demo only. The notices shown are based on public procurement notices. Contact: bidscope.kr@gmail.com
 
 MIT License
