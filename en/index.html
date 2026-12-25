@@ -567,6 +567,7 @@
   .five .no{font-size:11.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:.03em}
   .five h4{font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-0.015em;margin:7px 0 6px;line-height:1.4}
   .five p{font-size:12.5px;line-height:1.62;color:var(--body);word-break:keep-all}
+  .deliv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 
   /* live snapshot feed */
   .feed-row{grid-template-columns:44px minmax(0,1fr) 148px;gap:16px}
@@ -609,6 +610,9 @@
     .five:nth-child(2n){border-right:0}
     .five:nth-child(-n+4){border-bottom:1px solid var(--line)}
     .five:last-child{border-bottom:0}
+    .deliv-grid{grid-template-columns:1fr}
+    .deliv-grid .five{border-right:0;border-bottom:1px solid var(--line)}
+    .deliv-grid .five:last-child{border-bottom:0}
   }
   @media (max-width:1080px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
@@ -690,7 +694,7 @@
           <a class="btn btn-ghost" href="#pricing">Pricing</a>
         </div>
         <p class="hero-meta">
-          <span>10-person Korean procurement team</span><span>Every point cited to the original clause</span><span>Free 1-RFP English assessment</span>
+          <span>10-person Korean procurement team</span><span>Human-reviewed before delivery</span><span>Every point cited to the original clause</span><span>Free 1-RFP English assessment</span>
         </p>
       </div>
 
@@ -940,6 +944,16 @@
         <div class="five"><span class="no">05</span><h4>Risk flags</h4><p>Clauses that can disqualify a bid or cost points; ambiguous ones marked Needs Review (?) with the clause to check.</p></div>
       </div>
 
+      <div class="sub-head" style="margin-top:40px">
+        <h3>Ready-to-use deliverables</h3>
+        <span>Attached to the brief — not just a summary</span>
+      </div>
+      <div class="five-grid deliv-grid" style="margin-top:0">
+        <div class="five"><span class="no">DELIVERABLE 01</span><h4>Scoring table — Excel/CSV export</h4><p>Technical and price criteria pulled cell by cell from the RFP, with weights, sub-criteria and pass mark — ready for your proposal outline and page plan.</p></div>
+        <div class="five"><span class="no">DELIVERABLE 02</span><h4>Go/No-Go eligibility checklist</h4><p>License codes, certificates, size limits and consortium or subcontracting rules, each marked Eligible, Not eligible or Needs Review (?).</p></div>
+        <div class="five"><span class="no">DELIVERABLE 03</span><h4>Proposal outline draft</h4><p>A section outline built from the scoring table, in English with Korean headings (Pro plan, up to 5 a month).</p></div>
+      </div>
+
       <!-- live snapshot feed -->
       <div class="sub-block">
         <div class="sub-head">
@@ -1016,7 +1030,7 @@
       <div class="sec-head">
         <p class="eyebrow">How it works</p>
         <h2>We read the Korean notice and the RFP attached to it, so your team can decide.</h2>
-        <p>Collecting KONEPS notices is the easy part. The work is in the attachments: eligibility clauses, scoring tables and forms buried in 50–150 pages of Korean HWP, HWPX and PDF. BidScope turns that into one English brief you can act on.</p>
+        <p>Collecting KONEPS notices is the easy part. The work is in the attachments: eligibility clauses, scoring tables and forms buried in 50–150 pages of Korean HWP, HWPX and PDF. BidScope turns that into one English brief you can act on. HWP tables often break when parsed automatically — someone on our team reviews every scoring table and eligibility section by hand before each brief goes out.</p>
       </div>
       <div class="how-rows">
         <div class="how-row">
@@ -1038,6 +1052,11 @@
           <span class="how-num">04</span>
           <h3>Scoring, forms and risk flags</h3>
           <p>Technical vs. price weights, sub-criteria points, the pass mark, mandatory forms and submission channels are listed in the order the bidder needs them — with every risk flag tied to the clause it came from.</p>
+        </div>
+        <div class="how-row">
+          <span class="how-num">05</span>
+          <h3>Human review before every brief</h3>
+          <p>HWP tables often break when parsed automatically — someone on our team reviews every scoring table and eligibility section by hand before each brief goes out. Where the RFP is silent or ambiguous, the brief says Needs Review (?) with the clause to check.</p>
         </div>
       </div>
     </div>
@@ -1116,7 +1135,7 @@
             <li><b>Free 1-RFP English assessment</b> on any live notice</li>
             <li>2-week KONEPS monitoring, up to 5 English briefs</li>
             <li>Eligibility verdict for your Korean entity or partner</li>
-            <li>One scoring &amp; go/no-go memo</li>
+            <li><b>One scoring &amp; go/no-go memo</b> (scoring table Excel/CSV + eligibility checklist)</li>
             <li>Deadline alerts at D-3 and D-1</li>
             <li class="off">Proposal outline draft</li>
             <li class="off">Team sharing</li>
@@ -1133,6 +1152,7 @@
             <li>15 English briefs a month</li>
             <li>3 profiles (keywords, industry codes, regions)</li>
             <li>Five-section brief per notice, with clause citations</li>
+            <li><b>Scoring table (Excel/CSV) and Go/No-Go eligibility checklist</b></li>
             <li>Eligibility check against your Korean entity</li>
             <li>Deadline alerts at D-3, D-1 and day of</li>
             <li>Email support, 1 business day</li>
@@ -1148,7 +1168,7 @@
           <ul class="p-list">
             <li><b>Unlimited English briefs</b> (notice + attachments)</li>
             <li>Unlimited profiles and pre-specification alerts</li>
-            <li>Requirement-response matrix and scoring map</li>
+            <li>Requirement-response matrix and scoring map (Excel/CSV export)</li>
             <li><b>Proposal outline draft, 5 a month</b> (EN + KR headings)</li>
             <li>3 team seats</li>
             <li>Priority email support</li>
@@ -1178,6 +1198,7 @@
         <span>7-day full refund if no brief has been delivered</span>
         <span>VAT included for Korean entities · invoice in KRW</span>
         <span>Every brief cites the notice number and clause</span>
+        <span>Scoring table and eligibility section human-reviewed before delivery</span>
       </div>
     </div>
   </section>
